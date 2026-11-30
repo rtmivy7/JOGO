@@ -1,0 +1,21 @@
+Gunshot recordings
+
+Source: "Gunshot Sounds" by Tabasco / Vincent Sevedge
+https://opengameart.org/content/gunshot-sounds
+Copyright (c) 2009 Vincent Sevedge
+
+The source page labels the collection CC0. The included archive notice specifies
+Creative Commons Attribution 3.0 Unported. We retain attribution under that notice:
+https://creativecommons.org/licenses/by/3.0/
+
+Files used: cz.wav, sks.wav, shotty.wav, mosin.wav.
+Modified for this game: isolated single shots, stereo-to-mono conversion,
+DC removal, peak normalization and short fades. Weapon-specific pitch,
+distance filtering and room reflections are applied during playback.
+These recordings are not claimed to be recordings of every named game weapon.
+
+Additional excerpts: Parafal uses a separate SKS take (around 2.294 seconds);
+G3 uses a separate Mosin take (around 3.567 seconds). Each game weapon has
+its own recording profile, equalization, pitch variation and echo send.
+The PCM files are also embedded in src/audio/recordings.ts so the game
+does not rely on external audio requests after it loads.
