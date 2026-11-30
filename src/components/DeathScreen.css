@@ -1,0 +1,22 @@
+.death-screen { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 24px; background: linear-gradient(180deg, #081015cb, #1e1116de); backdrop-filter: grayscale(1) blur(5px); color: #f4eee5; overflow-y: auto; font-family: 'Rajdhani', sans-serif; animation: death-fade .4s both; }
+.death-content { width: min(100%, 580px); text-align: center; padding: 30px 0; animation: death-arrive .5s both; }
+.death-eyebrow { display: flex; justify-content: center; align-items: center; gap: 10px; color: #b4a9a4; font-size: 10px; letter-spacing: 2.5px; }
+.death-eyebrow span { height: 1px; width: 25px; background: #d18a7d; }
+.death-symbol { color: #d38a7b; margin: 38px auto 22px; }
+.death-status { color: #d38a7b; font-size: 10px; letter-spacing: 3px; margin: 0 0 14px; }
+.death-content h1 { font-family: 'Chakra Petch', sans-serif; font-size: clamp(30px, 4.2vw, 51px); font-weight: 700; line-height: 1.15; letter-spacing: -1px; margin: 0; }
+.death-description { color: #b6aca7; font-size: 16px; line-height: 1.7; margin: 19px 0 28px; }
+.death-summary { display: flex; justify-content: center; gap: 38px; padding: 22px 0; margin: 0 0 28px; border-top: 1px solid #b6aca724; border-bottom: 1px solid #b6aca724; color: #9b928f; font-size: 10px; letter-spacing: 2px; }
+.death-summary strong { color: #e7d6c7; font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 500; padding-right: 8px; }
+.death-actions { display: grid; grid-template-columns: .8fr 1.2fr; gap: 12px; }
+.death-actions button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 12px; font-size: 12px; font-weight: 700; letter-spacing: 1px; cursor: pointer; transition: background .2s, transform .2s; }
+.death-restart { background: #dfa17d; color: #1b1a1c; border: 1px solid #dfa17d; }
+.death-menu { background: transparent; color: #dfd2c7; border: 1px solid #dfd2c73b; }
+.death-actions button:hover { transform: translateY(-2px); }
+.death-restart:hover { background: #efba93; }
+.death-menu:hover { background: #ffffff0c; }
+.death-hint { color: #897e7c; font-size: 11px; margin-top: 20px; }
+@keyframes death-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes death-arrive { from { transform: translateY(12px); } to { transform: translateY(0); } }
+@media (max-width: 500px) { .death-actions { grid-template-columns: 1fr; } .death-eyebrow { font-size: 8px; } }
+@media (prefers-reduced-motion: reduce) { .death-screen, .death-content { animation: none; } .death-actions button { transition: none; } }
