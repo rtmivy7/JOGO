@@ -17,13 +17,26 @@ function visivel(el: HTMLElement): boolean {
   if (r.width < 4 || r.height < 4) return false;
   const st = getComputedStyle(el);
   if (st.visibility === 'hidden' || st.display === 'none' || Number(st.opacity) === 0) return false;
-  return r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
+  return r.right > 0 && r.left < innerWidth;   // pode estar abaixo da tela: o painel rola até ele
 }
 
-// só considera o que está no diálogo aberto (se houver), para não "fugir" do menu
+// só considera a "camada" de cima (diálogo ou painel por cima da tela), para não "fugir" do menu
 function area(): ParentNode {
   const dialogos = Array.from(document.querySelectorAll<HTMLElement>('[role="dialog"], [aria-modal="true"]')).filter(visivel);
-  return dialogos.length ? dialogos[dialogos.length - 1] : document;
+  if (dialogos.length) return dialogos[dialogos.length - 1];
+  // o que está no meio da tela? sobe até achar um painel fixo que cobre a tela toda (ex.: menu de opções)
+  let el = document.elementFromPoint(innerWidth / 2, innerHeight / 2) as HTMLElement | null;
+  let camada: HTMLElement | null = null;
+  while (el && el !== document.body) {
+    const st = getComputedStyle(el);
+    if (st.position === 'fixed') {
+      const r = el.getBoundingClientRect();
+      if (r.width >= innerWidth * 0.8 && r.height >= innerHeight * 0.8) camada = el;
+    }
+    el = el.parentElement;
+  }
+  if (camada && camada.querySelector(SELETOR)) return camada;
+  return document;
 }
 
 function candidatos(): HTMLElement[] {
@@ -159,7 +172,13 @@ border-radius:8px;padding:8px 12px;font:600 12px/1.4 system-ui,sans-serif;letter
       if (foco instanceof HTMLInputElement && (foco.type === 'text' || foco.type === 'search')) foco.focus();
       else foco.click();
     }
-    if (apertou(1)) {                                        // ◯ / B = Esc
+    if (apertou(1)) {                                        // ◯ / B = fechar o painel (ou Esc)
+      const a = area();
+      const fechar = a !== document
+        ? Array.from(a.querySelectorAll<HTMLElement>('button')).filter(visivel)
+            .find((b) => /fechar|voltar|close/i.test((b.getAttribute('aria-label') || '') + ' ' + (b.textContent || '')))
+        : undefined;
+      if (fechar) { fechar.click(); return; }
       const esc = { key: 'Escape', code: 'Escape', bubbles: true };
       document.dispatchEvent(new KeyboardEvent('keydown', esc));   // no documento (campos de texto ignoram o Esc)
       document.dispatchEvent(new KeyboardEvent('keyup', esc));
