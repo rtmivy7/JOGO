@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import * as THREE from 'three';
 import { createGamepadReader, rumble } from './gamepad';
+import { iniciarMenuControle } from './gamepadMenu';
 import {
   TeamId,
   CharacterDeath,
@@ -1935,6 +1936,11 @@ export function App() {
     // Controle de PlayStation / Xbox (ver src/gamepad.ts)
     const gamepadReader = createGamepadReader();
     const padAntes = { connected: false, fire: false, ads: false };
+    // nos menus (lobby, arsenal, morte, fim de jogo) o controle navega pelos botões
+    const pararMenuControle = iniciarMenuControle(() => {
+      const s = simRef.current;
+      return s.isPaused || s.isGameOver || !s.deployed || s.hp <= 0;
+    });
     let hudSyncAccumulator = 0;
     let fpsFrameCounter = 0;
     let fpsTimerSec = 0;
@@ -2817,6 +2823,7 @@ export function App() {
       corpses.clear();
       livingSky.dispose();
       window.removeEventListener('keydown', onKeyDown);
+      pararMenuControle();
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('mousedown', onMouseDown);
       window.removeEventListener('mouseup', onMouseUp);
